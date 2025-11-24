@@ -31,7 +31,7 @@ describe('Todo API', () => {
 
   // Caso de error: título inválido
   it('POST /todos con título inválido -> 400', async () => {
-    const res = await request(app).post('/todos').send({ title: 'a' });
+    const res = await request(app).post('/todos').send({ title: 'b' });
     expect(res.status).toBe(400);
     expect(res.body).toHaveProperty('error');
   });
@@ -42,15 +42,15 @@ it("GET /todos/stats", async () => {
     // ya fue borrado por el beforeEach.
 
     // Creamos datos de prueba
-    await request(app).post("/todos").send({ title: "A" });
-    const b = await request(app).post("/todos").send({ title: "B" });
-    await request(app).post("/todos").send({ title: "C" });
+    await request(app).post("/todos").send({ title: "EI" });
+    const b = await request(app).post("/todos").send({ title: "Bee" });
+    await request(app).post("/todos").send({ title: "Cee" });
 
     // Marcamos uno como completado
     await request(app).patch(`/todos/${b.body.id}/toggle`);
 
     // Consultamos stats
-    const res = await request(app).get("/todos/stats"); // <--- Corregida la URL
+    const res = await request(app).get("/todos/stats"); 
 
     expect(res.status).toBe(200);
     // Esta aserción ahora será correcta

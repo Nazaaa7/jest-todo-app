@@ -1,4 +1,3 @@
-
 import { TodoService } from '../../src/services/todo.service';
 describe('TodoService', () => {
   let svc: TodoService;
@@ -36,6 +35,19 @@ describe('TodoService', () => {
     svc.remove(t.id);
     expect(svc.list()).toHaveLength(0);
   });
+
+it('stats devuelve total, completed y pending correctos', () => {
+  svc.create('Tare 1'); // pendiente
+  svc.create('tarea 2'); // pendiente
+  const t = svc.create('hhC'); // pendiente
+  svc.toggle(t.id); // ahora pasa a completada
+
+  const stats = svc.stats();
+
+  expect(stats.total).toBe(3);
+  expect(stats.completed).toBe(1);
+  expect(stats.pending).toBe(2);
+});
 
   it('remove lanza error si no existe', () => {
     expect(() => svc.remove('nope')).toThrow('Todo not found');
